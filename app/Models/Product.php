@@ -11,7 +11,7 @@ class Product extends Model
 {
     use HasUuids;
 
-    protected $fillable = ['business_id', 'name', 'price', 'category', 'image_url', 'is_available'];
+    protected $fillable = ['business_id', 'name', 'price', 'category_id', 'category', 'image_url', 'is_available'];
 
     // Relación: Un producto pertenece a una cafetería específica (Sección 6.2) [cite: 305]
     public function business(): BelongsTo
@@ -23,5 +23,10 @@ class Product extends Model
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+    // Relación: Un producto pertenece a una categoría dinámica 
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 }
